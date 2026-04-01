@@ -20,7 +20,21 @@ Another demonstration is available to do **mirror interpolation** from a dataset
 An exploratory script based on exact, analytically computed $v(x, t)$ and $s(x, t)$ for the
 case where $\rho_0$ and $\rho_1$ are both Gaussian mixtures can be found in `interflow/gmm.py` and `notebooks/gmm.ipynb`.
 
-ODE and SDE integrators (ODE based on `torchdiffeq`, SDE hand-written), as well an interpolant class, are provided in `interflow/stochastic_interpolant.py`
+ODE and SDE integrators (ODE based on `torchdiffeq`, SDE hand-written), as well an interpolant class, are provided in `interflow/stochastic_interpolant.py`.
+
+## Diffusers reimplementation
+
+A Diffusers-native implementation is available under:
+
+- `src/stochastic_interpolants_diffusers/`
+- usage examples in `examples/`
+
+Quick start:
+
+```bash
+PYTHONPATH=src python3 examples/basic_diffusers_sampling.py
+PYTHONPATH=src python3 examples/train_with_diffusers_loss.py --steps 200
+```
 
 With these tools, we are free to do simulation free generation from either deterministic or stochastic dynamics, with variable level of noise:
 
